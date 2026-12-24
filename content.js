@@ -27,11 +27,11 @@ const CONTENT = {
   letters: {
     house: {
       title: "A note for you",
-      paragraphs: ["[paste your message here]", "[paste your message here]"]
+      paragraphs: ["Happy holidays Ponpon. I hate how our very recent conversations gave me a lot of revision for these materials. Kainis ka. Anyways, I don’t have much to say cuz ikalawang Christmas Ltter ko na ito so here I go Hehe."]
     },
     bungalow: {
       title: "A second note",
-      paragraphs: ["[paste your message here]", "[paste your message here]"]
+      paragraphs: ["Happy Christmas Ponpon. Mot just to you but to your Family. Kay Tita, kay Tito, bradirs mo, coursins, friends, ur Lola and Lolo. Super happy ako that you got to spend your time with them, and you are surrounded with such wonderful people."]
     }
   },
   cards: [

@@ -66,7 +66,7 @@ Put images in `assets/images/` and name them in order: `card-1.jpg`, `card-2.jpg
 
 - Three.js is pinned to `0.160.1` through jsDelivr; no bundler or build step is required.
 - The table model was inspected from the supplied GLB: felt is at Y=0, the pocket is at the origin, and the felt extends toward +X and -Z. The speaker's authored rail placement is preserved. The cue GLB's actual exported long axis is +Y. The globes are 57 mm wide and centered at their origins.
-- The shot is intentionally deterministic rather than a general pool simulation: the bungalow follows the selected aim segment, and the house globe follows the straight pocket line shown in the preview. Only a narrow, forgiving aim window allows the shot. It is a stylized interaction, not a physically complete billiards solver.
+- The shot uses a small physics model in `js/physics.js` (friction, collisions, cushions, pocket; no spin). Preview lines and the shot come from the same calculation.
 - The YouTube IFrame API and Google Fonts require an internet connection. GitHub Pages must be served over HTTPS for the embedded player.
 - The included GLBs came from the supplied ZIP. The source README notes that the original Blender scripts have not been rerun and that these GLBs omit bevels.
 - Automated file checks can verify syntax and paths, but a full visual browser test on a physical iPhone and a live YouTube playback test are still required before sharing widely.

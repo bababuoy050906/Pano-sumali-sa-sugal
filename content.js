@@ -23,7 +23,7 @@ const CONTENT = {
   endingTitle: "Merry Christmas",
   endingMessage: "[paste your message here]",
   replay: "Play again",
-  musicUrl: "[paste youtube link of music here]",
+  musicUrl: "[https://youtu.be/JT7mAvJPRhs?si=19-JvnTjXi_4V8fm]",
   letters: {
     house: {
       title: "A little note for you",

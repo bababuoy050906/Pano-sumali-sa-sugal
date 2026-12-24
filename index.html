@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#18251f"><meta name="description" content="An interactive little Christmas letter.">
-  <title>Merry Christmas</title><link rel="stylesheet" href="css/styles.css">
+  <title>Merry Christmas</title><link rel="stylesheet" href="css/styles.css?v=2">
   <script src="https://www.youtube.com/iframe_api"></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 </head>
@@ -16,12 +16,13 @@
       <div id="promptPanel" class="prompt-panel"><p class="eyebrow">A LITTLE INVITATION</p><h2 id="promptTitle"></h2><p id="promptText"></p><div id="musicControls" class="music-controls"><div id="youtubePlayer"></div><button id="playMusic" class="secondary">▶ Play music</button><span id="musicState"></span></div><div class="panel-actions"><button id="promptNext" class="primary hidden"></button></div></div>
       <div id="tapHint" class="tap-hint hidden">Tap the glowing snow globe</div>
       <div id="aimPanel" class="aim-panel hidden"><p class="eyebrow">THE LITTLE SHOT</p><h2 id="shotTitle"></h2><p id="shotText"></p><p id="aimStatus" class="aim-status">Adjust your aim</p><button id="hitBtn" class="primary" disabled></button></div>
-      <div id="letterModal" class="letter-modal hidden"><article class="letter-paper"><button id="letterClose" class="close" aria-label="Close">×</button><p class="eyebrow">A NOTE FROM THE HEART</p><h2 id="letterTitle"></h2><div id="letterBody"></div><button id="letterDone" class="secondary"></button></article></div>
       <div id="payoff" class="payoff hidden"><p class="eyebrow">✦ ✦ ✦</p><h2 id="payoffTitle"></h2><button id="payoffNext" class="primary"></button></div>
     </section>
     <section id="cardsScreen" class="screen content-screen"><div class="content-wrap"><p class="eyebrow">A FEW LITTLE KEEPSAKES</p><h2 id="finalNoteTitle"></h2><p id="finalNote"></p><h2 id="cardsTitle"></h2><p id="cardsIntro"></p><div id="cardsGrid" class="cards-grid"></div><button id="cardsNext" class="primary hidden"></button></div></section>
     <section id="ending" class="screen front ending"><div class="front-card"><p class="eyebrow">UNTIL THE NEXT CHRISTMAS</p><h1 id="endingTitle"></h1><p id="endingMessage"></p><button id="replay" class="primary"></button><span class="ornament">✦</span></div></section>
+    <!-- Outside every screen so it can open over the scene AND the cards. -->
+    <div id="letterModal" class="letter-modal hidden"><article class="letter-paper"><button id="letterClose" class="close" aria-label="Close">×</button><p class="eyebrow">A NOTE FROM THE HEART</p><h2 id="letterTitle"></h2><div id="letterBody"></div><button id="letterDone" class="secondary"></button></article></div>
   </main>
   <div id="snowOverlay" aria-hidden="true"></div>
-  <script src="content.js"></script><script type="module" src="js/main.js"></script>
+  <script src="content.js?v=2"></script><script type="module" src="js/main.js?v=2"></script>
 </body></html>

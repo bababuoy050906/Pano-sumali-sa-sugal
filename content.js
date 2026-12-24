@@ -3,8 +3,8 @@ const CONTENT = {
   frontTitle: "Merry Christmas",
   frontSubtitle: "A Christmas wonder, made for you.",
   openButton: "Open your gift",
-  musicTitle: "A song for the season",
-  musicPrompt: "Tap play on the radio. When the music is ready, continue.",
+  musicTitle: "Maligayang Pasko",
+  musicPrompt: "By Juan Karlos. Tap play on the radio, then continue.",
   musicMissing: "Music is optional — you can continue without it.",
   next: "Next",
   globeOnePrompt: "A winter keepsake is waiting. Tap the globe.",
@@ -16,22 +16,22 @@ const CONTENT = {
   aimReady: "On course — the house globe will drop in.",
   aimNotReady: "Not quite — adjust your aim.",
   payoffTitle: "A piece of magic",
-  finalNoteTitle: "Before you go…",
-  finalNote: "[paste your message here]",
+  finalNoteTitle: "",
+  finalNote: "",
   cardsTitle: "Things I wanted to share",
   cardsIntro: "Open each card when you're ready.",
   endingTitle: "Merry Christmas",
   endingMessage: "No one else but you, thank you this wonderful year my Love.\n\n-aL Conti",
   replay: "Play again",
-  musicUrl: "[https://youtu.be/JT7mAvJPRhs?si=19-JvnTjXi_4V8fm]",
+  musicUrl: "https://youtu.be/JT7mAvJPRhs",
   letters: {
     house: {
       title: "A note for you",
-      paragraphs: ["Happy holidays Ponpon. I hate how our very recent conversations gave me a lot of revision for these materials. Kainis ka. Anyways, I don’t have much to say cuz ikalawang Christmas Ltter ko na ito so here I go Hehe."]
+      paragraphs: ["Happy holidays Ponpon. I hate how our very recent conversations gave me a lot of revision for these materials. Kainis ka. Anyways, I don’t have much to say cuz ikalawang Christmas Letter ko na ito so here I go Hehe."]
     },
     bungalow: {
       title: "A second note",
-      paragraphs: ["Happy Christmas Ponpon. Mot just to you but to your Family. Kay Tita, kay Tito, bradirs mo, coursins, friends, ur Lola and Lolo. Super happy ako that you got to spend your time with them, and you are surrounded with such wonderful people."]
+      paragraphs: ["Happy Christmas Ponpon. Not just to you but to your Family. Kay Tita, kay Tito, bradirs mo, cousins, friends, ur Lola and Lolo. Super happy ako that you got to spend your time with them, and you are surrounded with such wonderful people."]
     }
   },
   cards: [

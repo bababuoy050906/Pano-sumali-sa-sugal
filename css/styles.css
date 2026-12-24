@@ -19,3 +19,4 @@ h2:empty,p:empty{display:none}
 .letter-paper{text-align:center;padding-top:56px}
 #endingMessage{white-space:pre-line;text-align:center;font:500 1.6rem/1.6 'Playfair Display',serif;max-width:480px}
 [hidden]{display:none!important}
+.letter-modal{position:fixed}

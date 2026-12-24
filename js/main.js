@@ -7,14 +7,12 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const screens = ['#front','#sceneScreen','#cardsScreen','#ending'];
 function showScreen(sel){screens.forEach(s=>$(s).classList.toggle('active',s===sel));}
 function setText(id,value){$(id).textContent=value;}
-function fillLetter(data){setText('#letterTitle',data.title);$('#letterBody').replaceChildren(...data.paragraphs.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));$('#letterModal').classList.remove('hidden');}
+function fillLetter(data){const img=$('#letterImage');img.hidden=!data.image;if(data.image)img.src=data.image;$('#letterBody').replaceChildren(...data.paragraphs.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));$('#letterModal').classList.remove('hidden');}
 
 // Populate all editable copy from content.js.
 setText('#frontTitle',CONTENT.frontTitle);setText('#frontSubtitle',CONTENT.frontSubtitle);setText('#openBtn',CONTENT.openButton);
-setText('#promptNext',CONTENT.next);setText('#shotTitle',CONTENT.shotTitle);setText('#shotText',CONTENT.shotPrompt);setText('#hitBtn',CONTENT.hitButton);
-setText('#letterClose',CONTENT.closeLetter);setText('#letterDone',CONTENT.closeLetter);setText('#payoffTitle',CONTENT.payoffTitle);setText('#payoffNext',CONTENT.next);
-setText('#finalNoteTitle',CONTENT.finalNoteTitle);setText('#finalNote',CONTENT.finalNote);setText('#cardsTitle',CONTENT.cardsTitle);setText('#cardsIntro',CONTENT.cardsIntro);
-setText('#endingTitle',CONTENT.endingTitle);setText('#endingMessage',CONTENT.endingMessage);setText('#replay',CONTENT.replay);
+setText('#promptNext',CONTENT.next);setText('#shotText',CONTENT.shotPrompt);setText('#hitBtn',CONTENT.hitButton);
+setText('#payoffTitle',CONTENT.payoffTitle);setText('#payoffNext',CONTENT.next);setText('#endingMessage',CONTENT.endingMessage);
 
 let scene, camera, renderer, table, house, bungalow, speaker, cue, stars, raycaster, pointer;
 let phase='front', globeTarget=null, cardOpened=new Set(), youtubePlayer=null, ytReady=false, musicAttempted=false;
@@ -71,9 +69,8 @@ async function dropHouse(){goView(VIEW.pocket,600);const from=house.position.clo
  await tween(260,t=>house.position.y=floor+Math.sin(Math.PI*t)*.012);await wait(500);
  $('#snowOverlay').classList.add('on');if(!reducedMotion){document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),700);}
  await wait(2200);$('#payoff').classList.remove('hidden');}
-function beginCards(){showScreen('#cardsScreen');const grid=$('#cardsGrid');grid.replaceChildren();cardOpened.clear();CONTENT.cards.forEach((card,i)=>{const btn=document.createElement('button');btn.className='memory-card';btn.style.animationDelay=`${.6+i*.35}s`;btn.type='button';btn.setAttribute('aria-label',`Open card ${i+1}`);const img=document.createElement('img');img.src=card.image;img.alt='';img.onerror=()=>{const ph=document.createElement('div');ph.className='missing';ph.textContent='✦';img.replaceWith(ph);};const title=document.createElement('span');title.textContent=card.title;btn.append(img,title);btn.addEventListener('click',()=>{openCard(i,card,btn);});grid.append(btn);});refreshCardsNext();}
-function openCard(i,card,btn){const modal=$('#letterModal');fillLetter({title:card.title,paragraphs:[card.message]});$('#letterDone').onclick=()=>{modal.classList.add('hidden');cardOpened.add(i);btn.classList.add('opened');refreshCardsNext();};}
-function refreshCardsNext(){const all=cardOpened.size===CONTENT.cards.length;$('#cardsNext').classList.toggle('hidden',!all);setText('#cardsNext',CONTENT.next);}
+function beginCards(){showScreen('#cardsScreen');const grid=$('#cardsGrid');grid.replaceChildren();cardOpened.clear();CONTENT.cards.forEach((card,i)=>{const btn=document.createElement('button');btn.className='memory-card';btn.type='button';btn.style.animationDelay=`${.3+i*.35}s`;btn.setAttribute('aria-label',`Open photo ${i+1}`);const img=document.createElement('img');img.src=card.image;img.alt='';btn.append(img);btn.onclick=()=>openCard(i,card,btn);grid.append(btn);});}
+function openCard(i,card,btn){fillLetter({image:card.image,paragraphs:[card.message]});$('#letterClose').onclick=()=>{$('#letterModal').classList.add('hidden');cardOpened.add(i);btn.classList.add('opened');if(cardOpened.size===CONTENT.cards.length){showScreen('#ending');$('#snowOverlay').classList.remove('on');}};}
 function setupYouTube(){const raw=CONTENT.musicUrl.replace(/[\[\]\s]/g,'');const placeholder='[paste youtube link of music here]';if(!raw||raw===placeholder){setText('#musicState',CONTENT.musicMissing);$('#playMusic').disabled=true;return;}
  const id=parseYouTubeId(raw);if(!id){setText('#musicState','That link does not look like a YouTube video. You can continue.');$('#playMusic').disabled=true;return;}
  window.onYouTubeIframeAPIReady=()=>{ytReady=true;youtubePlayer=new YT.Player('youtubePlayer',{width:'200',height:'200',videoId:id,playerVars:{playsinline:1,rel:0,controls:1},events:{onReady:()=>setText('#musicState','Ready when you are.'),onError:()=>{setText('#musicState','Music could not load. You can continue.');$('#playMusic').disabled=true;}}});};
@@ -82,20 +79,18 @@ function setupYouTube(){const raw=CONTENT.musicUrl.replace(/[\[\]\s]/g,'');const
 function parseYouTubeId(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1).split('/')[0];if(u.hostname.includes('youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/\/(embed|shorts|live)\/([^/?]+)/);return m?.[2]||null;}return null;}catch{return null;}}
 $('#playMusic').addEventListener('click',()=>{musicAttempted=true;if(youtubePlayer?.playVideo){youtubePlayer.playVideo();setText('#musicState','Music is playing.');}else setText('#musicState',CONTENT.musicMissing);$('#promptNext').classList.remove('hidden');});
 $('#openBtn').addEventListener('click',()=>{showScreen('#sceneScreen');phase='music';setText('#promptTitle',CONTENT.musicTitle);setText('#promptText',CONTENT.musicPrompt);$('#musicControls').classList.remove('hidden');$('#promptNext').classList.add('hidden');$('#promptPanel').classList.remove('hidden');goView(VIEW.speaker);setStep(1);});
-function setStep(n){setText('#stepLabel',String(n).padStart(2,'0')+' / 08');}
+function setStep(){}
 $('#promptNext').addEventListener('click',()=>{if(phase==='music'){phase='house';$('#promptPanel').classList.add('hidden');$('#tapHint').classList.remove('hidden');setText('#tapHint',CONTENT.globeOnePrompt);goView(VIEW.globe1);setStep(2);}else if(phase==='houseDone'){phase='bungalow';$('#promptPanel').classList.add('hidden');$('#tapHint').classList.remove('hidden');setText('#tapHint',CONTENT.globeTwoPrompt);goView(VIEW.globe2);setStep(3);}else if(phase==='bungalowDone'){phase='aim';$('#promptPanel').classList.add('hidden');$('#tapHint').classList.add('hidden');$('#aimPanel').classList.remove('hidden');lens();goView(VIEW.shot);cue.visible=true;updateAim();setStep(4);}});
 async function onCanvasTap(e){if((phase!=='house'&&phase!=='bungalow')||animating)return;const r=renderer.domElement.getBoundingClientRect();pointer.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);raycaster.setFromCamera(pointer,camera);const target=phase==='house'?house:bungalow;if(!raycaster.intersectObject(target,true).length)return;
  animating=true;$('#tapHint').classList.add('hidden');const home=target.position.clone();
  await tween(1100,t=>{const a=Math.sin(Math.PI*t),w=Math.sin(t*44);target.position.set(home.x+w*a*.007,home.y+a*.012,home.z+w*a*.007);target.rotation.z=w*a*.22;});
  target.position.copy(home);target.rotation.z=0;
  $('#snowOverlay').classList.add('on');await wait(1800);
- fillLetter(phase==='house'?CONTENT.letters.house:CONTENT.letters.bungalow);
- $('#letterDone').onclick=$('#letterClose').onclick=()=>{$('#letterModal').classList.add('hidden');$('#snowOverlay').classList.remove('on');animating=false;phase=phase==='house'?'houseDone':'bungalowDone';$('#promptPanel').classList.remove('hidden');$('#musicControls').classList.add('hidden');setText('#promptTitle',phase==='houseDone'?CONTENT.letters.house.title:CONTENT.letters.bungalow.title);setText('#promptText','');$('#promptNext').classList.remove('hidden');};}
+ const letter=phase==='house'?CONTENT.letters.house:CONTENT.letters.bungalow;
+ const done=()=>{$('#letterModal').classList.add('hidden');$('#snowOverlay').classList.remove('on');animating=false;phase=phase==='house'?'houseDone':'bungalowDone';$('#promptPanel').classList.remove('hidden');$('#musicControls').classList.add('hidden');setText('#promptTitle','');setText('#promptText','');$('#promptNext').classList.remove('hidden');};if(letter.paragraphs.length){fillLetter(letter);$('#letterClose').onclick=done;}else done();}
 $('#world').addEventListener('pointerup',onCanvasTap);
-$('#letterClose').onclick=()=>$('#letterModal').classList.add('hidden');
-$('#hitBtn').addEventListener('click',startShot);$('#payoffNext').addEventListener('click',()=>{$('#payoff').classList.add('hidden');beginCards();setStep(7);});$('#cardsNext').addEventListener('click',()=>{showScreen('#ending');$('#snowOverlay').classList.remove('on');setStep(8);});$('#replay').addEventListener('click',()=>location.reload());
+$('#hitBtn').addEventListener('click',startShot);$('#payoffNext').addEventListener('click',()=>{$('#payoff').classList.add('hidden');beginCards();setStep(7);});
 $('#world').addEventListener('pointerdown',e=>{if(phase!=='aim'||shotRunning)return;dragging=true;aimStartX=e.clientX-aimOffset/.0015;$('#world').setPointerCapture?.(e.pointerId);});$('#world').addEventListener('pointermove',e=>{if(!dragging||phase!=='aim')return;aimOffset=Math.max(-.35,Math.min(.35,(e.clientX-aimStartX)*.0015));updateAim();});window.addEventListener('pointerup',()=>dragging=false);
-$('#cardsNext').classList.add('hidden');
 
 async function boot(){initScene();setupYouTube();const names=['table_corner','speaker','globe_house','globe_bungalow','candy_cue'];let done=0;const loaded={};for(const n of names){loaded[n]=await loadGLB(n,()=>{done++;setProgress(10+done*16,`Loading ${n.replaceAll('_',' ')}…`);});}
  table=addModel(loaded.table_corner,'table');speaker=addModel(loaded.speaker,'speaker');house=addModel(loaded.globe_house,'house globe');bungalow=addModel(loaded.globe_bungalow,'bungalow globe');cue=addModel(loaded.candy_cue,'candy cue');

@@ -1,33 +1,38 @@
 /* EDIT ALL VISITOR-FACING WORDS IN THIS FILE. Keep the quotation marks. */
 const CONTENT = {
   frontTitle: "Merry Christmas",
-  frontSubtitle: "",
+  frontSubtitle: "A Christmas wonder, made for you.",
   openButton: "Open your gift",
-  musicTitle: "",
-  musicPrompt: "Tap play, then continue.",
+  musicTitle: "A song for the season",
+  musicPrompt: "Tap play on the radio. When the music is ready, continue.",
   musicMissing: "Music is optional — you can continue without it.",
   next: "Next",
-  globeOnePrompt: "Tap the globe.",
-  globeTwoPrompt: "Tap the second globe.",
+  globeOnePrompt: "A winter keepsake is waiting. Tap the globe.",
+  globeTwoPrompt: "One more globe has a letter for you. Tap it.",
   closeLetter: "Close letter",
-  shotTitle: "A little Christmas shot",
+  shotTitle: "A Christmas shot",
   shotPrompt: "Drag to aim. Line up the bungalow globe so it sends the house globe into the pocket.",
   hitButton: "Hit the ball",
   aimReady: "On course — the house globe will drop in.",
   aimNotReady: "Not quite — adjust your aim.",
-  payoffTitle: "",
+  payoffTitle: "A piece of magic",
   finalNoteTitle: "Before you go…",
   finalNote: "[paste your message here]",
-  cardsTitle: "Little things I wanted to share",
+  cardsTitle: "Things I wanted to share",
   cardsIntro: "Open each card when you're ready.",
   endingTitle: "Merry Christmas",
   endingMessage: "No one else but you, thank you this wonderful year my Love.\n\n-aL Conti",
   replay: "Play again",
   musicUrl: "[https://youtu.be/JT7mAvJPRhs?si=19-JvnTjXi_4V8fm]",
-  /* Globe letters: add text inside [] to show one. Empty means no letter. */
   letters: {
-    house: { paragraphs: [] },
-    bungalow: { paragraphs: [] }
+    house: {
+      title: "A note for you",
+      paragraphs: ["[paste your message here]", "[paste your message here]"]
+    },
+    bungalow: {
+      title: "A second note",
+      paragraphs: ["[paste your message here]", "[paste your message here]"]
+    }
   },
   cards: [
     { image: "assets/images/card-1.jpg", message: "12 months with Ponpon was honestly a haul" },
